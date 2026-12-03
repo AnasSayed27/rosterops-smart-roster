@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rosterops-command
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./roster.db
+      - key: CORS_ORIGINS
+        value: '["*"]'
